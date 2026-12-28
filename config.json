@@ -1,0 +1,157 @@
+{
+  "dialect": "sqlite",
+  "day_first": true,
+  "table": "trades",
+  "table_aliases": ["trades table", "trade log", "trade history"],
+  "rows": ["trade", "transaction", "trade record"],
+  "actions": [["make", "made"], ["do", "did"]],
+  "columns": {
+    "date": {
+      "kind": "date",
+      "aliases": ["date", "trade date"],
+      "verbs": ["executed", "made", "that took place"],
+      "filter_weight": 4
+    },
+    "book_id": {"kind": "id", "aliases": ["book ID", "book number"], "filter_weight": 1},
+    "bundle_id": {"kind": "id", "aliases": ["bundle ID", "bundle number"], "filter_weight": 0.5},
+    "quantity": {"kind": "number", "aliases": ["quantity"], "filter_weight": 2},
+    "price": {
+      "kind": "number",
+      "aliases": ["price"],
+      "comparatives": ["most expensive", "cheapest", "more expensive than", "cheaper than"],
+      "filter_weight": 2
+    },
+    "ticker": {
+      "kind": "category",
+      "aliases": ["ticker", "ticker symbol"],
+      "adjective": true,
+      "phrases": ["in {value}"],
+      "value_aliases": {},
+      "filter_weight": 2
+    },
+    "currency": {
+      "kind": "category",
+      "aliases": ["currency", "trading currency"],
+      "adjective": false,
+      "phrases": ["in {value}"],
+      "value_aliases": {
+        "USD": ["USD", "US dollars"],
+        "EUR": ["EUR", "euros"],
+        "GBP": ["GBP", "British pounds"],
+        "JPY": ["JPY", "Japanese yen"]
+      },
+      "filter_weight": 2
+    },
+    "company_name": {
+      "kind": "category",
+      "aliases": ["company", "issuer"],
+      "adjective": false,
+      "phrases": ["of {value}", "in {value}"],
+      "value_aliases": {},
+      "filter_weight": 2
+    },
+    "country": {
+      "kind": "category",
+      "aliases": ["country"],
+      "adjective": false,
+      "phrases": ["in {value}", "from {value}"],
+      "value_aliases": {"United States": ["United States", "US", "USA"], "United Kingdom": ["United Kingdom", "UK"]},
+      "filter_weight": 2
+    },
+    "broker_name": {
+      "kind": "category",
+      "aliases": ["broker", "executing broker"],
+      "adjective": false,
+      "phrases": ["by {value}", "through {value}", "via {value}"],
+      "value_aliases": {},
+      "filter_weight": 2,
+      "person": true
+    },
+    "type": {
+      "kind": "category",
+      "aliases": ["instrument type", "product type", "asset type"],
+      "adjective": true,
+      "phrases": [],
+      "value_aliases": {},
+      "filter_weight": 2
+    },
+    "activity": {
+      "kind": "category",
+      "aliases": ["activity", "trade activity"],
+      "adjective": true,
+      "phrases": [],
+      "value_aliases": {
+        "buy_to_cover": ["buy to cover", "buy-to-cover"],
+        "short_sell": ["short sell", "short-sell"]
+      },
+      "filter_weight": 2,
+      "value_phrases": {
+        "buy": ["we bought", "that were bought"],
+        "sell": ["we sold", "that were sold"],
+        "short_sell": ["we sold short", "that were sold short"]
+      }
+    }
+  },
+  "product": {
+    "quantity": "quantity",
+    "price": "price",
+    "sql_name": "notional",
+    "aliases": ["notional value", "traded value"]
+  },
+  "metric_aliases": {
+    "total_quantity": ["volume", "trading volume", "number of shares"],
+    "max_quantity": ["largest single-trade quantity"],
+    "total_notional": ["total notional", "turnover"],
+    "avg_notional": ["mean notional", "average notional per trade"],
+    "max_notional": ["largest single-trade value (quantity times price)"],
+    "max_price": ["peak price"],
+    "vwap": ["volume-weighted average price", "VWAP"]
+  },
+  "generation": {
+    "count": 100000,
+    "seed": 42,
+    "simple_share": 0.35,
+    "round_numbers": 0.5,
+    "calendar_dates": 0.35,
+    "relative_dates": 0.2,
+    "number_styles": 0.2,
+    "typing_noise": 0.15,
+    "value_typos": 0.15,
+    "openers": ["Give me", "Show me", "Get me", "I want", "I need", "I want to see", "I'd like to see", "Let me see", "Pull up", "Find me", "Please show me", "Can I see", "Can you give me", "Could you show me", "Can we get", "Let's see", "Bring up", "Looking for", "I'm looking for", "Can you pull", "Could I get", "Send me", "We need"],
+    "templates": {
+      "detail": 24,
+      "totals": 14,
+      "grouped": 25,
+      "buy_sell_split": 8,
+      "top_n_per_group": 9,
+      "running_total": 7,
+      "above_average": 7,
+      "share_of_total": 6,
+      "compare_periods": 6,
+      "compared_rows": 8,
+      "selected_groups": 4,
+      "above_average_groups": 5,
+      "by_period": 12,
+      "percentage": 8,
+      "count_groups": 5,
+      "groups_without": 5,
+      "groups_with_both": 4,
+      "first_last": 5,
+      "nth_group": 5,
+      "nth_row": 4,
+      "exists": 7,
+      "ratio": 4,
+      "average_per": 7,
+      "period_change": 6,
+      "random_rows": 2,
+      "median": 5,
+      "median_groups": 3,
+      "rows_per_group": 8,
+      "value_ranges": 5,
+      "running_groups": 4,
+      "two_periods": 6
+    },
+    "limits": [1, 3, 5, 10, 15, 20, 25, 50, 100, 250, 500],
+    "styles": ["instruction", "question", "conversational", "report", "explanation", "steps", "direct", "short"]
+  }
+}
